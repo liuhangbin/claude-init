@@ -8,13 +8,13 @@
 
 ## Features
 
-- = **Smart Detection**: Automatically detects project type (Python, JavaScript, TypeScript, Rust, Go, Java, etc.)
-- <� **Interactive Setup**: User-friendly CLI with interactive configuration options
-- =� **CLAUDE.md Generation**: Creates comprehensive Claude configuration documentation
-- � **IDE Integration**: Generates VS Code settings and tasks optimized for Claude
-- <� **Code Style Setup**: Configures formatters and linters (Black, Prettier, ESLint, etc.)
-- >� **Pre-commit Hooks**: Optional pre-commit configuration for code quality
-- =' **Customizable**: Flexible configuration options for different project needs
+-  **Smart Detection**: Automatically detects project type (Python, JavaScript, TypeScript, Rust, Go, Java, etc.)
+-  **Interactive Setup**: User-friendly CLI with interactive configuration options
+-  **CLAUDE.md Generation**: Creates comprehensive Claude configuration documentation
+-  **IDE Integration**: Generates VS Code settings and tasks optimized for Claude
+-  **Code Style Setup**: Configures formatters and linters (Black, Prettier, ESLint, etc.)
+-  **Pre-commit Hooks**: Optional pre-commit configuration for code quality
+-  **Customizable**: Flexible configuration options for different project needs
 
 ## Installation
 
@@ -131,83 +131,13 @@ Example structure:
 - Development best practices
 ```
 
-## Advanced Usage
-
-### Custom Templates
-
-You can customize the generated templates by modifying the package templates after installation:
-
-```python
-from claude_init.config import ConfigManager
-
-config_manager = ConfigManager()
-# Customize templates programmatically
-```
-
-### Integration with Existing Projects
-
-Claude Init safely integrates with existing projects:
-
-- Backs up existing files before modification
-- Appends to `.gitignore` rather than overwriting
-- Preserves existing VS Code settings where possible
-- Provides dry-run mode to preview changes
-
-## Development
-
-### Setup Development Environment
-
-```bash
-git clone https://github.com/anthropics/claude-init.git
-cd claude-init
-
-# Install in development mode
-make install-dev
-
-# Run tests
-make test
-
-# Format code
-make format
-
-# Run all checks
-make check-all
-```
-
-### Running Tests
-
-```bash
-# Run all tests
-pytest
-
-# Run with coverage
-pytest --cov=claude_init
-
-# Run specific test file
-pytest tests/test_detector.py
-```
-
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
 
-### Development Workflow
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Run tests and linting (`make check-all`)
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
-
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) for a detailed list of changes and version history.
+This project is licensed under the GPLv3 License - see the [LICENSE](LICENSE) file for details.
 
 ## Support
 
@@ -232,7 +162,7 @@ We welcome community contributions! To add your Claude configuration template:
 ### Template Categories
 
 - **Official** - Templates maintained by the Claude Init team
-- **Community** - User-contributed templates from the community  
+- **Community** - User-contributed templates from the community
 - **Claude MD** - Complete CLAUDE.md file templates
 - **Commands** - Reusable command and script templates
 - **Examples** - Example configurations and best practices
