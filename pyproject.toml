@@ -1,0 +1,43 @@
+[project]
+name = "claude-init"
+version = "0.1.0"
+description = "One-click tool for configuring Claude projects with support for multiple project types and custom configurations"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+authors = [
+    {name = "Claude Init Team"}
+]
+keywords = ["claude", "ai", "configuration", "development", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/anthropics/claude-init"
+Repository = "https://github.com/anthropics/claude-init"
+Issues = "https://github.com/anthropics/claude-init/issues"
+
+[project.scripts]
+claude-init = "claude_init.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["claude_init*"]
+
+[tool.setuptools.package-data]
+claude_init = ["templates/**/*"]
