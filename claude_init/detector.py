@@ -4,6 +4,7 @@ Automatically detects project type and features based on files and directory str
 """
 
 import json
+import os
 from pathlib import Path
 from typing import Dict, List, Set, Optional
 
@@ -70,11 +71,19 @@ class ProjectDetector:
     def _has_extension(self, extension: str) -> bool:
         """Check if project has files with specific extension."""
         return any(f.suffix == extension for f in self.files)
-    
+
+    def _has_extensions(self, extensions: List[str]) -> bool:
+        """Check if project has files with any of the specified extensions."""
+        return any(self._has_extension(ext) for ext in extensions)
+
     def _has_directory(self, dirname: str) -> bool:
         """Check if project has a specific directory."""
         return any(d.name == dirname for d in self.directories)
-    
+
+    def _has_directories(self, dirnames: List[str]) -> bool:
+        """Check if project has any of the specified directories."""
+        return any(self._has_directory(dirname) for dirname in dirnames)
+
     def detect_project_type(self) -> Dict[str, any]:
         """
         Detect project type based on files and directory structure.
@@ -162,7 +171,19 @@ class ProjectDetector:
                 'frameworks': self._get_java_frameworks(),
                 'tools': self._get_java_tools()
             })
-        
+
+        # Frontend detection
+        frontend_score = self._detect_frontend()
+        if frontend_score > results['confidence']:
+            results.update({
+                'type': 'frontend',
+                'confidence': frontend_score,
+                'features': self._get_frontend_features(),
+                'package_managers': self._get_frontend_package_managers(),
+                'frameworks': self._get_frontend_frameworks(),
+                'tools': self._get_frontend_tools()
+            })
+
         return results
     
     def _detect_python(self) -> int:
@@ -281,7 +302,37 @@ class ProjectDetector:
             score += 40
         
         return min(score, 100)
-    
+
+    def _detect_frontend(self) -> int:
+        """Detect Frontend project and return confidence score."""
+        score = 0
+
+        # High confidence indicators
+        if self._has_files(['index.html', 'package.json']):
+            score += 90
+
+        if self._has_file('index.html'):
+            score += 80
+
+        # Medium confidence indicators
+        if self._has_extensions(['.html', '.css', '.js']):
+            score += 60
+
+        if self._has_files(['webpack.config.js', 'vite.config.js', 'rollup.config.js']):
+            score += 50
+
+        if self._has_directories(['src', 'public', 'dist', 'build']):
+            score += 40
+
+        # Low confidence indicators
+        if self._has_extensions(['.scss', '.sass', '.less', '.styl']):
+            score += 30
+
+        if self._has_files(['.gitignore', 'README.md']):
+            score += 10
+
+        return min(score, 100)
+
     def _get_python_features(self) -> List[str]:
         """Get detected Python-specific features."""
         features = []
@@ -610,5 +661,93 @@ class ProjectDetector:
             tools.append('checkstyle')
         if self._has_file('spotbugs.xml'):
             tools.append('spotbugs')
-        
+
+        return tools
+
+    def _get_frontend_features(self) -> List[str]:
+        """Get detected Frontend-specific features."""
+        features = []
+
+        if self._has_file('index.html'):
+            features.append('html')
+        if self._has_extensions(['.css', '.scss', '.sass', '.less']):
+            features.append('css')
+        if self._has_extensions(['.js', '.jsx', '.ts', '.tsx']):
+            features.append('javascript')
+        if self._has_files(['webpack.config.js', 'webpack.config.ts']):
+            features.append('webpack')
+        if self._has_files(['vite.config.js', 'vite.config.ts']):
+            features.append('vite')
+        if self._has_files(['rollup.config.js', 'rollup.config.ts']):
+            features.append('rollup')
+        if self._has_files(['tailwind.config.js', 'tailwind.config.ts']):
+            features.append('tailwind')
+
+        return features
+
+    def _get_frontend_package_managers(self) -> List[str]:
+        """Get available Frontend package managers."""
+        managers = []
+
+        if self._has_file('package-lock.json'):
+            managers.append('npm')
+        if self._has_file('yarn.lock'):
+            managers.append('yarn')
+        if self._has_file('pnpm-lock.yaml'):
+            managers.append('pnpm')
+        if self._has_file('bun.lockb'):
+            managers.append('bun')
+
+        # Default to npm if package.json exists but no lock file
+        if not managers and self._has_file('package.json'):
+            managers.append('npm')
+
+        return managers
+
+    def _get_frontend_frameworks(self) -> List[str]:
+        """Get detected Frontend frameworks."""
+        frameworks = []
+
+        # Check package.json for dependencies
+        package_json_path = os.path.join(self.project_path, 'package.json')
+        if os.path.exists(package_json_path):
+            try:
+                with open(package_json_path, 'r') as f:
+                    data = json.load(f)
+                    deps = {**data.get('dependencies', {}), **data.get('devDependencies', {})}
+
+                    if 'react' in deps:
+                        frameworks.append('react')
+                    if 'vue' in deps:
+                        frameworks.append('vue')
+                    if '@angular/core' in deps:
+                        frameworks.append('angular')
+                    if 'svelte' in deps:
+                        frameworks.append('svelte')
+                    if 'next' in deps:
+                        frameworks.append('next.js')
+                    if 'nuxt' in deps:
+                        frameworks.append('nuxt.js')
+            except (FileNotFoundError, json.JSONDecodeError):
+                pass
+
+        return frameworks
+
+    def _get_frontend_tools(self) -> List[str]:
+        """Get detected Frontend development tools."""
+        tools = []
+
+        if self._has_files(['.eslintrc.js', '.eslintrc.json', '.eslintrc.yaml']):
+            tools.append('eslint')
+        if self._has_files(['.prettierrc', '.prettierrc.json', '.prettierrc.yaml']):
+            tools.append('prettier')
+        if self._has_files(['jest.config.js', 'jest.config.json']):
+            tools.append('jest')
+        if self._has_files(['vitest.config.js', 'vitest.config.ts']):
+            tools.append('vitest')
+        if self._has_files(['cypress.config.js', 'cypress.config.ts']):
+            tools.append('cypress')
+        if self._has_files(['playwright.config.js', 'playwright.config.ts']):
+            tools.append('playwright')
+
         return tools

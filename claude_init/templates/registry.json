@@ -90,6 +90,19 @@
     "created_date": "2025-01-21T02:30:00",
     "tags": ["go", "golang", "testing", "error-handling", "generics", "goimports", "makefile", "modernization", "best-practices"]
   },
+  "frontend_claude_md_claudeinit": {
+    "name": "Frontend Development Guidelines CLAUDE.md",
+    "author": "claude-init",
+    "license": "MIT",
+    "description": "Comprehensive frontend development guidelines for HTML, CSS, JavaScript projects with modern tooling, accessibility standards, testing strategies, and build optimization",
+    "category": "claude_md",
+    "template_type": "claude_md",
+    "project_types": ["frontend", "javascript", "typescript"],
+    "source_url": "https://github.com/anthropics/claude-init",
+    "version": "1.0.0",
+    "created_date": "2025-01-21T03:00:00",
+    "tags": ["frontend", "html", "css", "javascript", "accessibility", "testing", "build-tools", "webpack", "vite", "eslint", "prettier"]
+  },
   "add_template_command_claudeinit": {
     "name": "Add Template Command",
     "author": "claude-init",

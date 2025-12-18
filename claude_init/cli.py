@@ -135,7 +135,7 @@ Examples:
     
     parser.add_argument(
         '--type',
-        choices=['python', 'javascript', 'typescript', 'rust', 'go', 'java', 'generic'],
+        choices=['python', 'javascript', 'typescript', 'frontend', 'rust', 'go', 'java', 'generic'],
         help='Force specific project type (skip detection)'
     )
     

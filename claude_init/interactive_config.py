@@ -131,7 +131,7 @@ class InteractiveConfig:
     def _choose_programming_language(self) -> str:
         """Let user choose programming language for empty project."""
         languages = [
-            'python', 'javascript', 'typescript', 'rust', 
+            'python', 'javascript', 'typescript', 'frontend', 'rust',
             'go', 'java', 'c++', 'c#', 'php', 'ruby', 'generic'
         ]
         
