@@ -143,7 +143,7 @@ This project is licensed under the GPLv3 License - see the [LICENSE](LICENSE) fi
 
 If you encounter any issues or have questions:
 
-1. Check the [GitHub Issues](https://github.com/anthropics/claude-init/issues)
+1. Check the [GitHub Issues](https://github.com/liuhangbin/claude-init/issues)
 2. Create a new issue with detailed information about your problem
 3. Include your project type, operating system, and Python version
 
@@ -208,7 +208,7 @@ We welcome community contributions! To add your Claude configuration template:
 - **License:** MIT
 - **Project Types:** generic
 - **Description:** Claude command for adding community templates to Claude Init collection with automatic analysis, categorization, and metadata extraction from source URLs
-- **Source:** https://github.com/anthropics/claude-init
+- **Source:** https://github.com/liuhangbin/claude-init
 - **Tags:** template-management, automation, community, analysis, metadata, categorization, collection
 
 ### Claude Md
@@ -236,6 +236,22 @@ We welcome community contributions! To add your Claude configuration template:
 - **Description:** Modern Go development guidelines for Claude Code featuring Go 1.23+ standards, table-driven testing, structured error handling, generics, and contemporary Go best practices
 - **Source:** https://github.com/KarpelesLab/tpl/blob/master/CLAUDE.md
 - **Tags:** go, golang, testing, error-handling, generics, goimports, makefile, modernization, best-practices
+
+**Frontend Development Guidelines CLAUDE.md**
+- **Author:** claude-init
+- **License:** MIT
+- **Project Types:** javascript, typescript, html, css, frontend
+- **Description:** Comprehensive frontend development guidelines for HTML, CSS, and JavaScript projects featuring modern tooling, responsive design principles, accessibility best practices, performance optimization, and contemporary web development workflows
+- **Source:** https://github.com/liuhangbin/claude-init
+- **Tags:** html, css, javascript, typescript, frontend, responsive-design, accessibility, performance, testing, build-tools, webpack, vite
+
+**Rust Development Guidelines CLAUDE.md**
+- **Author:** claude-init
+- **License:** MIT
+- **Project Types:** rust
+- **Description:** Comprehensive Rust development guidelines featuring ownership patterns, lifetimes, trait implementations, async/await programming, safe concurrency, zero-cost abstractions, and modern systems programming practices
+- **Source:** https://github.com/liuhangbin/claude-init
+- **Tags:** rust, ownership, borrowing, traits, async, concurrency, memory-safety, performance, systems-programming, cargo
 
 <!-- TEMPLATES_SECTION_END -->
 
